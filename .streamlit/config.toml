@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#26215f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f0f9"
+textColor = "#26215f"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+# Only this computer can open the page, not others on the same Wi-Fi
+[server]
+address = "localhost"

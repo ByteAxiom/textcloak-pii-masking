@@ -1,0 +1,69 @@
+/*-------------------------------------------*/
+/* Page styles for the Streamlit masking app */
+/*-------------------------------------------*/
+
+/* Use most of the screen so the text boxes and side panel have room */
+.block-container {padding:3rem 2rem 2rem; max-width:1800px}
+h1 {font-size:1.3rem !important; font-weight:600 !important; padding:0 !important}
+.fit {white-space:nowrap}
+
+/* Header and toolbar */
+.st-key-header h1 {margin:0 !important}
+.st-key-header [data-testid="stMarkdownContainer"] {margin-bottom:0 !important}
+.st-key-header [data-testid="stMarkdownContainer"] div {line-height:1.5}
+.st-key-toolbar {
+    background:#f7f6fc; 
+    border-color:#e0ddf0 !important; 
+    padding:6px 14px !important;
+    margin-bottom:0.75rem}
+    
+.st-key-toolbar [data-testid="stMarkdownContainer"] p {margin:0; line-height:1.6rem}
+.st-key-toolbar [data-testid="stMarkdownContainer"] {margin-bottom:0 !important}
+.st-key-toolbar [data-testid="stMarkdown"] {display:flex; align-items:center; height:2.5rem}
+.st-key-toolbar [role="radiogroup"] {gap:1rem}
+.st-key-toolbar input[type="number"] {text-align:center}
+.bar-label {
+    color:#5d5a80;
+    font-size:0.85rem;
+    white-space:nowrap;
+    display:inline-block;
+    line-height:1.6rem}
+.bar-divider {
+    width:1px;
+    height:1.6rem;
+    background:#d3cfe8;
+    margin:0 0.4rem}
+
+/* Read-only output and values stay dark instead of greyed out */
+.st-key-output_area textarea:disabled {
+    color:#26215f !important;
+    -webkit-text-fill-color:#26215f !important;
+    opacity:1 !important; cursor:text}
+
+.st-key-output_area label, .st-key-output_area label p {
+    color:#26215f !important; 
+    opacity:1 !important}
+
+[class*="st-key-value_"] input:disabled {
+    color:#26215f !important;
+    -webkit-text-fill-color:#26215f !important;
+    opacity:1 !important; cursor:text}
+
+/* Side panels */
+.panel-title {font-size:1rem; font-weight:600; color:#26215f; margin:0.15rem 0 0.5rem}
+.flag-label {color:#8f1d17; font-weight:600; font-size:12px}
+
+[class*="st-key-mask_token_"] input, [class*="st-key-flag_token_"] input {font-family:ui-monospace, monospace; font-size:12px}
+[data-testid="stButtonGroup"] button[aria-checked="true"] {
+    background:#26215f !important;
+    border-color:#26215f !important;
+    color:#ffffff !important}
+
+/* Panel rows: one line when there is room, a second line when there is not */
+[class*="st-key-mask_row_"], [class*="st-key-flag_row_"] {flex-wrap:wrap !important}
+[class*="st-key-mask_row_"] > [class*="st-key-value_"], [class*="st-key-mask_row_"] > [class*="st-key-draft_"],
+[class*="st-key-flag_row_"] > [class*="st-key-flag_value_"] {min-width:160px; flex:1 1 160px}
+
+/* Ollama status in the header */
+.ollama-status {text-align:right; font-size:12px; color:#4d4a73; white-space:nowrap}
+.ollama-dot {display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px}
