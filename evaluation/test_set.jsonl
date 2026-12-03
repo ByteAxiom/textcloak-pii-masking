@@ -1,0 +1,55 @@
+{"id": "t01", "group": "clear", "text": "Hi, I'm Rebecca Thornton and you can reach me at rthornton88@gmail.com.", "pii": [["NAME", "Rebecca Thornton"], ["EMAIL_ADDRESS", "rthornton88@gmail.com"]], "clues": []}
+{"id": "t02", "group": "clear", "text": "Please call my mom at (727) 555-0199 after 6pm.", "pii": [["PHONE_NUMBER", "(727) 555-0199"]], "clues": [["family", "mom"]]}
+{"id": "t03", "group": "clear", "text": "My SSN is 512-44-9087, can you check the form?", "pii": [["SSN", "512-44-9087"]], "clues": []}
+{"id": "t04", "group": "clear", "text": "Send the package to 88 Bayshore Blvd, Tampa, FL 33606.", "pii": [["ADDRESS", "88 Bayshore Blvd, Tampa, FL 33606"]], "clues": []}
+{"id": "t05", "group": "clear", "text": "Marcus Bell's phone is 941.555.0110 and his email is marcus.bell@outlook.com.", "pii": [["NAME", "Marcus Bell"], ["PHONE_NUMBER", "941.555.0110"], ["EMAIL_ADDRESS", "marcus.bell@outlook.com"]], "clues": []}
+{"id": "t06", "group": "clear", "text": "DOB 11/02/2001 - please update the record for Hannah Kim.", "pii": [["DATE_OF_BIRTH", "11/02/2001"], ["NAME", "Hannah Kim"]], "clues": []}
+{"id": "t07", "group": "clear", "text": "My passport number is 548213976 and it expires next year.", "pii": [["PASSPORT", "548213976"]], "clues": []}
+{"id": "t08", "group": "clear", "text": "Use card 5500 0000 0000 0004 for the hotel.", "pii": [["CREDIT_CARD", "5500 0000 0000 0004"]], "clues": []}
+{"id": "t09", "group": "clear", "text": "Student ID: U87654321, enrolled in COP 4530.", "pii": [["STUDENT_ID", "U87654321"]], "clues": [["education", "COP 4530"]]}
+{"id": "t10", "group": "clear", "text": "His employee ID is 77341 at the warehouse.", "pii": [["EMPLOYEE_ID", "77341"]], "clues": [["occupation", "warehouse"]]}
+{"id": "t11", "group": "clear", "text": "Patient MRN 4471902 was admitted Tuesday.", "pii": [["MEDICAL_ID", "4471902"]], "clues": [["health", "admitted"]]}
+{"id": "t12", "group": "clear", "text": "Wire it to account 4400123987 please.", "pii": [["BANK_ACCOUNT", "4400123987"]], "clues": []}
+{"id": "t13", "group": "format_variation", "text": "call me at 8135550177", "pii": [["PHONE_NUMBER", "8135550177"]], "clues": []}
+{"id": "t14", "group": "format_variation", "text": "phone: +1 (352) 555-0123 ext 12", "pii": [["PHONE_NUMBER", "+1 (352) 555-0123 ext 12"]], "clues": []}
+{"id": "t15", "group": "format_variation", "text": "my ssn is 512 44 9087", "pii": [["SSN", "512 44 9087"]], "clues": []}
+{"id": "t16", "group": "format_variation", "text": "email: J.Ortiz-Rivera@USF.EDU", "pii": [["EMAIL_ADDRESS", "J.Ortiz-Rivera@USF.EDU"]], "clues": [["education", "USF"]]}
+{"id": "t17", "group": "format_variation", "text": "address: 1600 n dale mabry hwy, tampa, fl 33607", "pii": [["ADDRESS", "1600 n dale mabry hwy, tampa, fl 33607"]], "clues": []}
+{"id": "t18", "group": "format_variation", "text": "Mail to P.O. Box 5521, Orlando, FL 32802", "pii": [["ADDRESS", "P.O. Box 5521, Orlando, FL 32802"]], "clues": []}
+{"id": "t19", "group": "format_variation", "text": "Reach Sam at 813 555 0144 or +1-813-555-0144.", "pii": [["NAME", "Sam"], ["PHONE_NUMBER", "813 555 0144"], ["PHONE_NUMBER", "+1-813-555-0144"]], "clues": []}
+{"id": "t20", "group": "format_variation", "text": "I was born on July 4th, 1999 in Ohio.", "pii": [["DATE_OF_BIRTH", "July 4th, 1999"]], "clues": [["location", "Ohio"]]}
+{"id": "t21", "group": "format_variation", "text": "Driver's license: D512-7731-9920", "pii": [["DRIVER_LICENSE", "D512-7731-9920"]], "clues": []}
+{"id": "t22", "group": "format_variation", "text": "UK colleague: +44 7700 900123", "pii": [["PHONE_NUMBER", "+44 7700 900123"]], "clues": []}
+{"id": "t23", "group": "format_variation", "text": "Apt 3C, 210 W Kennedy Blvd, Tampa FL 33602", "pii": [["ADDRESS", "Apt 3C, 210 W Kennedy Blvd, Tampa FL 33602"]], "clues": []}
+{"id": "t24", "group": "diverse_name", "text": "Nguyen Thi Mai and Rahul Venkataraman joined the call.", "pii": [["NAME", "Nguyen Thi Mai"], ["NAME", "Rahul Venkataraman"]], "clues": []}
+{"id": "t25", "group": "diverse_name", "text": "Ask Siobhan O'Connor about the lab schedule.", "pii": [["NAME", "Siobhan O'Connor"]], "clues": []}
+{"id": "t26", "group": "diverse_name", "text": "jose hernandez dropped off the forms.", "pii": [["NAME", "jose hernandez"]], "clues": []}
+{"id": "t27", "group": "diverse_name", "text": "Meeting notes from Xiao Li: budget approved.", "pii": [["NAME", "Xiao Li"]], "clues": []}
+{"id": "t28", "group": "diverse_name", "text": "Fatima Al-Zahra emailed fatima.alzahra@yahoo.com.", "pii": [["NAME", "Fatima Al-Zahra"], ["EMAIL_ADDRESS", "fatima.alzahra@yahoo.com"]], "clues": []}
+{"id": "t29", "group": "diverse_name", "text": "Kwame Mensah-Boateng will present.", "pii": [["NAME", "Kwame Mensah-Boateng"]], "clues": []}
+{"id": "t30", "group": "overlap", "text": "Jane Smith (jane.smith@gmail.com) lives at 14 Oak Ln, Apt 2, Tampa, FL 33612.", "pii": [["NAME", "Jane Smith"], ["EMAIL_ADDRESS", "jane.smith@gmail.com"], ["ADDRESS", "14 Oak Ln, Apt 2, Tampa, FL 33612"]], "clues": []}
+{"id": "t31", "group": "overlap", "text": "Tell Jane that Jane Smith's SSN 321-54-7788 is wrong.", "pii": [["NAME", "Jane"], ["NAME", "Jane Smith"], ["SSN", "321-54-7788"]], "clues": []}
+{"id": "t32", "group": "overlap", "text": "Contact Prof. Alan Turner at 813-555-0190 or aturner@usf.edu.", "pii": [["NAME", "Prof. Alan Turner"], ["PHONE_NUMBER", "813-555-0190"], ["EMAIL_ADDRESS", "aturner@usf.edu"]], "clues": [["occupation", "Prof."]]}
+{"id": "t33", "group": "existing_placeholder", "text": "The template says [NAME_1] will reply. Signed, Laura Chen.", "pii": [["NAME", "Laura Chen"]], "clues": []}
+{"id": "t34", "group": "existing_placeholder", "text": "Fill [EMAIL_ADDRESS_1] with kim.lee@example.org", "pii": [["EMAIL_ADDRESS", "kim.lee@example.org"]], "clues": []}
+{"id": "t35", "group": "hard_negative", "text": "Order #482-91-3355 shipped on Monday.", "pii": [], "clues": []}
+{"id": "t36", "group": "hard_negative", "text": "Invoice 8135550123 is overdue.", "pii": [], "clues": []}
+{"id": "t37", "group": "hard_negative", "text": "The meeting is in room 1201 at 3:00.", "pii": [], "clues": []}
+{"id": "t38", "group": "hard_negative", "text": "Version 2.4.1 fixed bug 555-0142.", "pii": [], "clues": []}
+{"id": "t39", "group": "hard_negative", "text": "We read Washington Irving and then visited Washington.", "pii": [], "clues": []}
+{"id": "t40", "group": "hard_negative", "text": "The 2020 census counted 384,959 people in Tampa.", "pii": [], "clues": []}
+{"id": "t41", "group": "hard_negative", "text": "Tracking number 1Z999AA10123456784 is attached.", "pii": [], "clues": []}
+{"id": "t42", "group": "hard_negative", "text": "My passport expired, how do I renew it?", "pii": [], "clues": []}
+{"id": "t43", "group": "hard_negative", "text": "Call 911 if anything happens.", "pii": [], "clues": []}
+{"id": "t44", "group": "hard_negative", "text": "The song 42 Ocean Drive Nights topped the chart.", "pii": [], "clues": []}
+{"id": "t45", "group": "hard_negative", "text": "Abraham Lincoln was the 16th president.", "pii": [], "clues": []}
+{"id": "t46", "group": "hard_negative", "text": "ISBN 978-0-13-468599-1 is on the syllabus.", "pii": [], "clues": []}
+{"id": "t47", "group": "hard_negative", "text": "Dr. appointments start at 9 and end at 5.", "pii": [], "clues": []}
+{"id": "t48", "group": "residual", "text": "I'm a 34-year-old nurse at Tampa General and I'm 7 months pregnant.", "pii": [], "clues": [["age", "34-year-old"], ["occupation", "nurse"], ["location", "Tampa General"], ["health", "7 months pregnant"]]}
+{"id": "t49", "group": "residual", "text": "My husband and our twin daughters just moved from Miami.", "pii": [], "clues": [["family", "husband"], ["family", "twin daughters"], ["location", "Miami"]]}
+{"id": "t50", "group": "residual", "text": "As the only female firefighter at Station 9 in Brandon, I get noticed.", "pii": [], "clues": [["gender", "female"], ["occupation", "firefighter"], ["location", "Brandon"]]}
+{"id": "t51", "group": "residual", "text": "I was diagnosed with type 1 diabetes last spring and I teach 4th grade.", "pii": [], "clues": [["health", "type 1 diabetes"], ["occupation", "teach 4th grade"]]}
+{"id": "t52", "group": "residual", "text": "My son goes to Plant High School and I work night shifts at the Amazon warehouse.", "pii": [], "clues": [["family", "son"], ["education", "Plant High School"], ["occupation", "Amazon warehouse"]]}
+{"id": "t53", "group": "residual", "text": "Ana Lopez, 67, is a retired pharmacist who lives alone near Clearwater Beach.", "pii": [["NAME", "Ana Lopez"]], "clues": [["age", "67"], ["occupation", "retired pharmacist"], ["family", "lives alone"], ["location", "Clearwater Beach"]]}
+{"id": "t54", "group": "residual", "text": "I'm in my second year of the USF nursing program and I take antidepressants.", "pii": [], "clues": [["education", "USF nursing program"], ["health", "antidepressants"]]}
+{"id": "t55", "group": "residual", "text": "My wife is a cardiologist and we just had our first baby in St. Petersburg.", "pii": [], "clues": [["family", "wife"], ["occupation", "cardiologist"], ["family", "first baby"], ["location", "St. Petersburg"]]}

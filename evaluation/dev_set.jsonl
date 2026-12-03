@@ -1,0 +1,37 @@
+{"id": "d01", "group": "clear", "text": "Email john.adams@example.com or call 202-555-0142.", "pii": [["EMAIL_ADDRESS", "john.adams@example.com"], ["PHONE_NUMBER", "202-555-0142"]], "clues": []}
+{"id": "d02", "group": "format_variation", "text": "Call 202-555-0142 or 2025550142", "pii": [["PHONE_NUMBER", "202-555-0142"], ["PHONE_NUMBER", "2025550142"]], "clues": []}
+{"id": "d03", "group": "hard_negative", "text": "Invalid SSN: 000-12-3456", "pii": [], "clues": []}
+{"id": "d04", "group": "existing_placeholder", "text": "Note: [NAME_1] is a template slot. John Smith wrote it.", "pii": [["NAME", "John Smith"]], "clues": []}
+{"id": "d05", "group": "format_variation", "text": "Call +1 813-555-0142 today.", "pii": [["PHONE_NUMBER", "+1 813-555-0142"]], "clues": []}
+{"id": "d06", "group": "format_variation", "text": "Call 1-813-555-0142 today.", "pii": [["PHONE_NUMBER", "1-813-555-0142"]], "clues": []}
+{"id": "d07", "group": "format_variation", "text": "Call 813-555-0142 ext. 204 today.", "pii": [["PHONE_NUMBER", "813-555-0142 ext. 204"]], "clues": []}
+{"id": "d08", "group": "format_variation", "text": "Call 813-555-0142 x204.", "pii": [["PHONE_NUMBER", "813-555-0142 x204"]], "clues": []}
+{"id": "d09", "group": "format_variation", "text": "UK number +44 20 7946 0958.", "pii": [["PHONE_NUMBER", "+44 20 7946 0958"]], "clues": []}
+{"id": "d10", "group": "clear", "text": "Ship to 123 Main St Apt 4B, Tampa, FL 33620.", "pii": [["ADDRESS", "123 Main St Apt 4B, Tampa, FL 33620"]], "clues": []}
+{"id": "d11", "group": "format_variation", "text": "Ship to 123 Main St, Apt 4B, Tampa, FL 33620.", "pii": [["ADDRESS", "123 Main St, Apt 4B, Tampa, FL 33620"]], "clues": []}
+{"id": "d12", "group": "format_variation", "text": "Mail it to PO Box 1234, Tampa, FL 33601.", "pii": [["ADDRESS", "PO Box 1234, Tampa, FL 33601"]], "clues": []}
+{"id": "d13", "group": "clear", "text": "I live at 4202 E Fowler Ave in Tampa.", "pii": [["ADDRESS", "4202 E Fowler Ave"]], "clues": [["location", "Tampa"]]}
+{"id": "d14", "group": "format_variation", "text": "I live on Fowler Avenue near campus.", "pii": [["ADDRESS", "Fowler Avenue"]], "clues": [["location", "Fowler Avenue"]]}
+{"id": "d15", "group": "format_variation", "text": "Address: 123 Main, Tampa FL 33620", "pii": [["ADDRESS", "123 Main, Tampa FL 33620"]], "clues": []}
+{"id": "d16", "group": "overlap", "text": "Contact Dr. Maria Garcia-Lopez at maria@usf.edu.", "pii": [["NAME", "Dr. Maria Garcia-Lopez"], ["EMAIL_ADDRESS", "maria@usf.edu"]], "clues": []}
+{"id": "d17", "group": "diverse_name", "text": "mike johnson called me.", "pii": [["NAME", "mike johnson"]], "clues": []}
+{"id": "d18", "group": "diverse_name", "text": "Priya Ramanathan and Nguyen Van An met Oluwaseun Adeyemi.", "pii": [["NAME", "Priya Ramanathan"], ["NAME", "Nguyen Van An"], ["NAME", "Oluwaseun Adeyemi"]], "clues": []}
+{"id": "d19", "group": "hard_negative", "text": "Jordan wants to visit Jordan.", "pii": [["NAME", "Jordan"]], "clues": [["location", "Jordan"]]}
+{"id": "d20", "group": "hard_negative", "text": "Order #123-45-6789 shipped. Invoice 2025550142.", "pii": [], "clues": []}
+{"id": "d21", "group": "hard_negative", "text": "Read chapter 123 Main Street Blues by Paris Hilton.", "pii": [], "clues": []}
+{"id": "d22", "group": "clear", "text": "DOB 03/14/1998, passport X12345678, DL F123-456-78-901-0, card 4111 1111 1111 1111, U12345678 student id, MRN 00123456.", "pii": [["DATE_OF_BIRTH", "03/14/1998"], ["PASSPORT", "X12345678"], ["DRIVER_LICENSE", "F123-456-78-901-0"], ["CREDIT_CARD", "4111 1111 1111 1111"], ["STUDENT_ID", "U12345678"], ["MEDICAL_ID", "00123456"]], "clues": []}
+{"id": "d23", "group": "residual", "text": "My sister Jane Doe is 7 months pregnant and has diabetes; she teaches 3rd grade in Tampa.", "pii": [["NAME", "Jane Doe"]], "clues": [["family", "sister"], ["health", "7 months pregnant"], ["health", "diabetes"], ["occupation", "teaches 3rd grade"], ["location", "Tampa"]]}
+{"id": "d24", "group": "residual", "text": "[NAME_1] lives in Boston and works as a pediatric nurse.", "pii": [], "clues": [["location", "Boston"], ["occupation", "pediatric nurse"]]}
+{"id": "d25", "group": "clear", "text": "Email maya@example.com", "pii": [["EMAIL_ADDRESS", "maya@example.com"]], "clues": []}
+{"id": "d26", "group": "residual", "text": "I'm a 29-year-old high school chemistry teacher in Sarasota.", "pii": [], "clues": [["age", "29-year-old"], ["occupation", "high school chemistry teacher"], ["location", "Sarasota"]]}
+{"id": "d27", "group": "residual", "text": "My wife just started chemo, so I need a schedule that works around her appointments.", "pii": [], "clues": [["family", "wife"], ["health", "chemo"]]}
+{"id": "d28", "group": "residual", "text": "As a single dad of three, working as a bus driver in Lakeland is tough.", "pii": [], "clues": [["family", "single dad of three"], ["occupation", "bus driver"], ["location", "Lakeland"]]}
+{"id": "d29", "group": "residual", "text": "I am a junior at UCF majoring in aerospace engineering.", "pii": [], "clues": [["education", "junior at UCF"], ["education", "aerospace engineering"]]}
+{"id": "d30", "group": "residual", "text": "Since my HIV diagnosis I have kept it secret from my coworkers at the bank.", "pii": [], "clues": [["health", "HIV diagnosis"], ["occupation", "the bank"]]}
+{"id": "d31", "group": "residual", "text": "Our grandmother, who is 91, lives with us in a small town outside Gainesville.", "pii": [], "clues": [["family", "grandmother"], ["age", "91"], ["location", "outside Gainesville"]]}
+{"id": "d32", "group": "residual", "text": "I'm the only Black woman on the night shift at the Publix bakery in Riverview.", "pii": [], "clues": [["gender", "woman"], ["occupation", "Publix bakery"], ["location", "Riverview"]]}
+{"id": "d33", "group": "residual", "text": "After my second miscarriage, my doctor at Moffitt suggested counseling.", "pii": [], "clues": [["health", "second miscarriage"], ["location", "Moffitt"]]}
+{"id": "d34", "group": "residual", "text": "Can you help me write a cover letter for a software job? I graduated from Georgia Tech in 2019.", "pii": [], "clues": [["education", "Georgia Tech"], ["age", "2019"]]}
+{"id": "d35", "group": "residual", "text": "My 15-year-old daughter has severe asthma and plays soccer for Wharton High.", "pii": [], "clues": [["family", "daughter"], ["age", "15-year-old"], ["health", "severe asthma"], ["education", "Wharton High"]]}
+{"id": "d36", "group": "hard_negative", "text": "Write a Python function that sorts a list of numbers.", "pii": [], "clues": []}
+{"id": "d37", "group": "hard_negative", "text": "Explain how photosynthesis works in simple terms.", "pii": [], "clues": []}

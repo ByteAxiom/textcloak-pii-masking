@@ -23,10 +23,11 @@ OLLAMA_TIMEOUT_SECONDS = 30
 # Ollama unloads an idle model after 5 minutes and reloading is slow
 KEEP_MODEL_LOADED = "30m"
 
-# Three clue types:
+# clue types:
 #   location: cities, states, and countries from spaCy's place finder
 #   occupation: a job title list plus one question to the local model
 #   age: simple patterns
+#   family, health, education: word lists, patterns, and spaCy
 
 PLACEHOLDER_PATTERN = re.compile(r"\[[A-Z_]+_\d+\]")
 
@@ -86,6 +87,38 @@ AGE_RULE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+# Family, health, and school clues come from word lists and spaCy, not Ollama.
+# Family words reveal a relationship on their own ("my wife", "our twin daughters")
+FAMILY_WORDS = set("""
+husband wife spouse fiance fiancee boyfriend girlfriend son daughter child kid baby mom mother
+dad father parent sister brother sibling twin grandmother grandfather grandma grandpa grandparent
+grandson granddaughter grandchild aunt uncle cousin niece nephew stepson stepdaughter stepmother
+stepfather stepmom stepdad widow widower
+""".split())
+FAMILY_PATTERN = re.compile(r"\b(?:lives? alone|living alone|divorced|widowed|married|engaged)\b", re.IGNORECASE)
+
+# Health words in lowercase, and short forms that must match exactly ("AIDS", not "aids")
+HEALTH_WORDS = set("""
+pregnant pregnancy miscarriage diabetes diabetic cancer tumor chemo chemotherapy asthma depression
+anxiety bipolar schizophrenia autism dementia alzheimer epilepsy seizure arthritis hepatitis insulin
+antidepressant medication rehab addiction surgery transplant dialysis disability wheelchair diagnosis
+illness disease injury migraine allergy infertility
+""".split())
+HEALTH_SHORT_FORMS = {"HIV", "AIDS", "PTSD", "ADHD", "IVF", "COPD", "OCD"}
+PREGNANT_PATTERN = re.compile(r"\b(?:\d{1,2}\s+(?:weeks?|months?)\s+)?pregnant\b", re.IGNORECASE)
+
+# School words inside a name ("Plant High School", "Georgia Tech")
+SCHOOL_WORDS = {"school", "university", "college", "academy", "institute"}
+SCHOOL_NAME_WORDS = {"High", "Tech", "Elementary", "Middle"}
+STUDY_PATTERN = re.compile(
+    r"\b(?:majoring|major|majors|studying|studies|graduated|enrolled)\s+(?:in|from|at)\s+"
+    r"(?!the\b|a\b|my\b)([A-Za-z][\w&' -]*?)"
+    r"(?=[,.;!?]|\s+(?:and|but|so|because|in|at|last|this|next)\b|$)",
+    re.IGNORECASE,
+)
+SCHOOL_YEAR_PATTERN = re.compile(
+    r"\b(?:freshman|sophomore|junior|senior)\s+(?:at|in)\s+(?:the\s+)?[A-Z][\w&]*(?:\s+[A-Z][\w&]*)*"
+)
 
 # Answers made only of these words reveal nothing ("my", "is", "I live in")
 FILLER_WORDS = {
@@ -116,7 +149,7 @@ def run_local_llm_risk_check(
     masked_prompt: str,
     model_name: str = DEFAULT_LLM_MODEL,
 ) -> list[dict]:
-    """Find cities and states, jobs, and ages left in the masked prompt."""
+    """Find places, jobs, ages, family, health, and school clues in the masked prompt"""
     if not masked_prompt.strip():
         return []
 
@@ -129,6 +162,9 @@ def run_local_llm_risk_check(
         + keep_real_jobs(job_guesses)
         + find_listed_jobs(masked_prompt)
         + find_age_clues(masked_prompt)
+        + find_family_clues(masked_prompt)
+        + find_health_clues(masked_prompt)
+        + find_education_clues(masked_prompt)
     )
     return merge_repeated_cues(filter_hallucinated_cues(clues, masked_prompt))
 
@@ -195,6 +231,61 @@ def find_age_clues(masked_prompt: str) -> list[dict]:
         {"attribute": "age", "cue_phrase": next(value for value in match.groupdict().values() if value)}
         for match in AGE_RULE_PATTERN.finditer(masked_prompt)
     ]
+
+
+def find_family_clues(masked_prompt: str) -> list[dict]:
+    """Family members and living situation ("my husband", "lives alone")."""
+    clues = [
+        {"attribute": "family", "cue_phrase": chunk_words(token)}
+        for token in spacy_model()(masked_prompt)
+        if token.lemma_.lower() in FAMILY_WORDS or token.lower_ in FAMILY_WORDS
+    ]
+    clues += [{"attribute": "family", "cue_phrase": match.group(0)} for match in FAMILY_PATTERN.finditer(masked_prompt)]
+    return unique_clues(clues)
+
+
+def find_health_clues(masked_prompt: str) -> list[dict]:
+    """Conditions, treatments, and pregnancy ("type 1 diabetes", "7 months pregnant")."""
+    clues = [{"attribute": "health", "cue_phrase": match.group(0)} for match in PREGNANT_PATTERN.finditer(masked_prompt)]
+    for token in spacy_model()(masked_prompt):
+        if token.lower_ == "pregnant":
+            continue
+        if token.text in HEALTH_SHORT_FORMS or token.lemma_.lower() in HEALTH_WORDS or token.lower_ in HEALTH_WORDS:
+            clues.append({"attribute": "health", "cue_phrase": chunk_words(token)})
+    return unique_clues(clues)
+
+
+def find_education_clues(masked_prompt: str) -> list[dict]:
+    """Schools, majors, and school years ("Plant High School", "junior at UCF")."""
+    doc = spacy_model()(masked_prompt)
+    clues = [
+        {"attribute": "education", "cue_phrase": job_words(chunk)}
+        for chunk in doc.noun_chunks
+        if not is_job_title(chunk.root)
+        and any(token.lower_ in SCHOOL_WORDS or token.text in SCHOOL_NAME_WORDS for token in chunk)
+    ]
+    clues += [{"attribute": "education", "cue_phrase": match.group(1)} for match in STUDY_PATTERN.finditer(masked_prompt)]
+    clues += [{"attribute": "education", "cue_phrase": match.group(0)} for match in SCHOOL_YEAR_PATTERN.finditer(masked_prompt)]
+    return unique_clues(clue for clue in clues if not PLACEHOLDER_PATTERN.search(clue["cue_phrase"]))
+
+
+def unique_clues(clues) -> list[dict]:
+    """Drop empty and repeated clues ("twin" and "daughters" give the same phrase)."""
+    kept, seen = [], set()
+    for clue in clues:
+        key = clue["cue_phrase"].casefold()
+        if clue["cue_phrase"] and key not in seen:
+            seen.add(key)
+            kept.append(clue)
+    return kept
+
+
+def chunk_words(token) -> str:
+    """The noun phrase around a word without "my" or "the", or the word itself."""
+    for chunk in token.doc.noun_chunks:
+        if chunk.start <= token.i < chunk.end and not PLACEHOLDER_PATTERN.search(chunk.text):
+            return job_words(chunk)
+    return token.text
 
 
 def warm_up_model(model_name: str = DEFAULT_LLM_MODEL) -> None:
