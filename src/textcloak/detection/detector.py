@@ -18,8 +18,13 @@ from ..config import PII_TYPES
 from .pii_detectors.address import create_address_recognizer
 from .pii_detectors.phone import create_phone_recognizer
 from .pii_detectors.ssn import create_ssn_recognizer
+from .placeholders import assign_placeholders
 
 LABELS_BY_PRESIDIO_ENTITY = {pii_type.presidio_entity: pii_type.label for pii_type in PII_TYPES}
+
+# Names come from the spaCy model (NER); everything else comes from pattern rules
+NER_ENTITIES = ["PERSON"]
+RULE_ENTITIES = [entity for entity in LABELS_BY_PRESIDIO_ENTITY if entity not in NER_ENTITIES]
 
 # spaCy sometimes reads "Email Maya Torres" as one name, so these words are
 # removed from the front of a name. Names like Will or Mark are not listed.
@@ -46,31 +51,42 @@ def presidio_analyzer() -> AnalyzerEngine:
 
 def detect_pii(prompt_text: str) -> list[dict]:
     """Find PII in prompt_text"""
+    detected_spans = run_ner_detection(prompt_text) + run_rule_detection(prompt_text)
+    return assign_placeholders(prompt_text, remove_overlapping_spans(detected_spans))
+
+
+def run_ner_detection(prompt_text: str) -> list[dict]:
+    """Find names with the spaCy model, without command words like "Email"."""
+    name_spans = []
+    for name_span in analyze_with_presidio(prompt_text, NER_ENTITIES):
+        start = skip_command_words(prompt_text, name_span["start"], name_span["end"])
+        if start < name_span["end"]:
+            name_spans.append({**name_span, "text": prompt_text[start:name_span["end"]], "start": start})
+    return name_spans
+
+
+def run_rule_detection(prompt_text: str) -> list[dict]:
+    """Find emails, phones, addresses, and SSNs with pattern rules."""
+    return analyze_with_presidio(prompt_text, RULE_ENTITIES)
+
+
+def analyze_with_presidio(prompt_text: str, presidio_entities: list[str]) -> list[dict]:
+    """Run Presidio for some entity types and return plain spans with scores."""
     detection_results = presidio_analyzer().analyze(
         text=prompt_text,
         language="en",
-        entities=list(LABELS_BY_PRESIDIO_ENTITY),
+        entities=presidio_entities,
     )
-    detected_spans_with_scores = []
-
-    for detection_result in detection_results:
-        label = LABELS_BY_PRESIDIO_ENTITY[detection_result.entity_type]
-        start = detection_result.start
-        if label == "NAME":
-            start = skip_command_words(prompt_text, start, detection_result.end)
-            if start >= detection_result.end:
-                continue
-
-        detected_spans_with_scores.append(
-            {
-                "label": label,
-                "text": prompt_text[start:detection_result.end],
-                "start": start,
-                "end": detection_result.end,
-                "score": detection_result.score,
-            }
-        )
-    return remove_overlapping_spans(detected_spans_with_scores)
+    return [
+        {
+            "label": LABELS_BY_PRESIDIO_ENTITY[result.entity_type],
+            "text": prompt_text[result.start:result.end],
+            "start": result.start,
+            "end": result.end,
+            "score": result.score,
+        }
+        for result in detection_results
+    ]
 
 
 def skip_command_words(prompt_text: str, start: int, end: int) -> int:

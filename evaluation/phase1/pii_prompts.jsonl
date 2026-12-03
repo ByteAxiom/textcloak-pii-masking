@@ -1,0 +1,40 @@
+{"id": "p01", "text": "Hi, can you help me write a follow-up email to Daniel Okafor? His address is daniel.okafor@gmail.com.", "pii": [["NAME", "Daniel Okafor"], ["EMAIL_ADDRESS", "daniel.okafor@gmail.com"]]}
+{"id": "p02", "text": "Please draft a reminder for my landlord, Rosa Delgado, at 727-555-0143 about the leaking sink.", "pii": [["NAME", "Rosa Delgado"], ["PHONE_NUMBER", "727-555-0143"]]}
+{"id": "p03", "text": "My SSN is 401-23-7788 and I need help filling out the W-4 form.", "pii": [["SSN", "401-23-7788"]]}
+{"id": "p04", "text": "Summarize this: Kevin Liu moved to 2210 Palm Ave, Tampa, FL 33605 last week.", "pii": [["NAME", "Kevin Liu"], ["ADDRESS", "2210 Palm Ave, Tampa, FL 33605"]]}
+{"id": "p05", "text": "Write a thank-you note to Priya Natarajan for the recommendation letter.", "pii": [["NAME", "Priya Natarajan"]]}
+{"id": "p06", "text": "Can you format this contact card? Name: Lucas Ferreira, Phone: (813) 555-0122, Email: lferreira@outlook.com", "pii": [["NAME", "Lucas Ferreira"], ["PHONE_NUMBER", "(813) 555-0122"], ["EMAIL_ADDRESS", "lferreira@outlook.com"]]}
+{"id": "p07", "text": "Translate to Spanish: Please call Grace Kim at 941.555.0190 before Friday.", "pii": [["NAME", "Grace Kim"], ["PHONE_NUMBER", "941.555.0190"]]}
+{"id": "p08", "text": "My mailing address is PO Box 4471, Lakeland, FL 33802. Is that enough for the bank form?", "pii": [["ADDRESS", "PO Box 4471, Lakeland, FL 33802"]]}
+{"id": "p09", "text": "I live at 15 Maple Ct Apt 3B, Orlando, FL 32801 and want to dispute a parking ticket.", "pii": [["ADDRESS", "15 Maple Ct Apt 3B, Orlando, FL 32801"]]}
+{"id": "p10", "text": "Reply to tom.becker@usf.edu and cc anna.becker@usf.edu about the meeting.", "pii": [["EMAIL_ADDRESS", "tom.becker@usf.edu"], ["EMAIL_ADDRESS", "anna.becker@usf.edu"]]}
+{"id": "p11", "text": "The applicant, Fatima Zahra Benali, listed SSN 512 66 1043 on the form.", "pii": [["NAME", "Fatima Zahra Benali"], ["SSN", "512 66 1043"]]}
+{"id": "p12", "text": "Call me at +1 813-555-0177 or text 8135550177.", "pii": [["PHONE_NUMBER", "+1 813-555-0177"], ["PHONE_NUMBER", "8135550177"]]}
+{"id": "p13", "text": "Office line: 202-555-0181 ext. 45. Ask for Marcus Webb.", "pii": [["PHONE_NUMBER", "202-555-0181 ext. 45"], ["NAME", "Marcus Webb"]]}
+{"id": "p14", "text": "Help me write a cover letter. I'm Jasmine Ortiz, jasmine.ortiz88@yahoo.com, 305-555-0136.", "pii": [["NAME", "Jasmine Ortiz"], ["EMAIL_ADDRESS", "jasmine.ortiz88@yahoo.com"], ["PHONE_NUMBER", "305-555-0136"]]}
+{"id": "p15", "text": "Ship the replacement to 900 N Ashley Dr, Suite 1200, Tampa, FL 33602.", "pii": [["ADDRESS", "900 N Ashley Dr, Suite 1200, Tampa, FL 33602"]]}
+{"id": "p16", "text": "Can you check if 123-45-6789 is a valid SSN format?", "pii": [["SSN", "123-45-6789"]]}
+{"id": "p17", "text": "My brother Ahmed and I need to split rent.", "pii": [["NAME", "Ahmed"]]}
+{"id": "p18", "text": "Draft a note to emily rhodes about the overdue library book.", "pii": [["NAME", "emily rhodes"]]}
+{"id": "p19", "text": "Wei Zhang and Olivia Brooks will present on Thursday.", "pii": [["NAME", "Wei Zhang"], ["NAME", "Olivia Brooks"]]}
+{"id": "p20", "text": "Send the invoice to billing@brightpath-design.com and copy Sarah Lindqvist.", "pii": [["EMAIL_ADDRESS", "billing@brightpath-design.com"], ["NAME", "Sarah Lindqvist"]]}
+{"id": "p21", "text": "The meeting is at 3:00 in room 214; bring 2 copies of the agenda.", "pii": []}
+{"id": "p22", "text": "Order #448-12-9031 was delayed; can you write a complaint?", "pii": []}
+{"id": "p23", "text": "Write a poem inspired by Washington Irving's stories.", "pii": []}
+{"id": "p24", "text": "Remind me to pay the $1,250 deposit by 06/15.", "pii": []}
+{"id": "p25", "text": "Please proofread: Dear Mr. Alvarez, thank you for your time.", "pii": [["NAME", "Alvarez"]]}
+{"id": "p26", "text": "Emergency contact: Linda Moore, mother, (407) 555-0168.", "pii": [["NAME", "Linda Moore"], ["PHONE_NUMBER", "(407) 555-0168"]]}
+{"id": "p27", "text": "My new address is 44 Oak Street, Gainesville, FL 32601 and my old one was 1730 W Fletcher Ave, Tampa, FL 33612.", "pii": [["ADDRESS", "44 Oak Street, Gainesville, FL 32601"], ["ADDRESS", "1730 W Fletcher Ave, Tampa, FL 33612"]]}
+{"id": "p28", "text": "SSN: 078-05-1120? I copied it from an old card.", "pii": [["SSN", "078-05-1120"]]}
+{"id": "p29", "text": "Can you help me reply to jcarter@gmail.com? Jordan Carter wants to reschedule.", "pii": [["EMAIL_ADDRESS", "jcarter@gmail.com"], ["NAME", "Jordan Carter"]]}
+{"id": "p30", "text": "Text Brianna at 813 555 0109 when you arrive.", "pii": [["NAME", "Brianna"], ["PHONE_NUMBER", "813 555 0109"]]}
+{"id": "p31", "text": "Contractor info: Miguel Santos, 6 Harbor Way, Clearwater, FL 33755, phone 727-555-0115.", "pii": [["NAME", "Miguel Santos"], ["ADDRESS", "6 Harbor Way, Clearwater, FL 33755"], ["PHONE_NUMBER", "727-555-0115"]]}
+{"id": "p32", "text": "I'm filling out a form for my daughter, Sofia Nguyen, SSN 233-41-5590.", "pii": [["NAME", "Sofia Nguyen"], ["SSN", "233-41-5590"]]}
+{"id": "p33", "text": "UK office: +44 20 7946 0958, ask for Oliver Hughes.", "pii": [["PHONE_NUMBER", "+44 20 7946 0958"], ["NAME", "Oliver Hughes"]]}
+{"id": "p34", "text": "Return the package to 310 Bay St #5, Dunedin, FL 34698.", "pii": [["ADDRESS", "310 Bay St #5, Dunedin, FL 34698"]]}
+{"id": "p35", "text": "Explain how a 401(k) rollover works.", "pii": []}
+{"id": "p36", "text": "Forward this to hr@acme-logistics.com and to Daniel Okafor again.", "pii": [["EMAIL_ADDRESS", "hr@acme-logistics.com"], ["NAME", "Daniel Okafor"]]}
+{"id": "p37", "text": "Patient Hannah Weiss can be reached at 352-555-0187.", "pii": [["NAME", "Hannah Weiss"], ["PHONE_NUMBER", "352-555-0187"]]}
+{"id": "p38", "text": "Write a LinkedIn summary for Andre Baptiste, a data analyst.", "pii": [["NAME", "Andre Baptiste"]]}
+{"id": "p39", "text": "Address on file: 82 Pine Rd, Brandon, FL 33511. Please update it to 82 Pine Road, Brandon, FL 33511.", "pii": [["ADDRESS", "82 Pine Rd, Brandon, FL 33511"], ["ADDRESS", "82 Pine Road, Brandon, FL 33511"]]}
+{"id": "p40", "text": "SSN 666-12-3456 appears on the sample form. Is it real?", "pii": []}

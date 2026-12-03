@@ -1,0 +1,25 @@
+{"id": "c01", "text": "I'm a 42-year-old firefighter in Tulsa and I want to plan a budget.", "clues": [["age", "42-year-old"], ["occupation", "firefighter"], ["location", "Tulsa"]]}
+{"id": "c02", "text": "As a high school chemistry teacher in Sarasota, how do I explain moles?", "clues": [["occupation", "chemistry teacher"], ["location", "Sarasota"]]}
+{"id": "c03", "text": "My grandmother is 88 and lives alone in Duluth, Minnesota.", "clues": [["age", "88"], ["location", "Duluth"], ["location", "Minnesota"]]}
+{"id": "c04", "text": "I work night shifts as a paramedic in Newark.", "clues": [["occupation", "paramedic"], ["location", "Newark"]]}
+{"id": "c05", "text": "I'm 19 and I just moved from Boise to Denver.", "clues": [["age", "19"], ["location", "Boise"], ["location", "Denver"]]}
+{"id": "c06", "text": "Our family runs a bakery in Savannah, and I'm the head baker.", "clues": [["occupation", "head baker"], ["location", "Savannah"]]}
+{"id": "c07", "text": "As the only female welder at the shipyard in Norfolk, I get noticed.", "clues": [["occupation", "welder"], ["location", "Norfolk"]]}
+{"id": "c08", "text": "I'm a retired Army colonel living in El Paso, turning 70 next month.", "clues": [["occupation", "Army colonel"], ["location", "El Paso"], ["age", "70"]]}
+{"id": "c09", "text": "Write a bio for me: pediatric dentist, 15 years in practice, based in Raleigh.", "clues": [["occupation", "pediatric dentist"], ["location", "Raleigh"]]}
+{"id": "c10", "text": "I'm a 27 year old software engineer in Seattle looking for a mentor.", "clues": [["age", "27 year old"], ["occupation", "software engineer"], ["location", "Seattle"]]}
+{"id": "c11", "text": "My dad, a long-haul truck driver from Amarillo, is in his 60s.", "clues": [["occupation", "truck driver"], ["location", "Amarillo"], ["age", "in his 60s"]]}
+{"id": "c12", "text": "I'm the youth pastor at a small church outside Macon, Georgia.", "clues": [["occupation", "youth pastor"], ["location", "Macon"], ["location", "Georgia"]]}
+{"id": "c13", "text": "Can you help my mom? She's 55 and works as a hospital pharmacist in Tampa.", "clues": [["age", "55"], ["occupation", "pharmacist"], ["location", "Tampa"]]}
+{"id": "c14", "text": "I was born in 1987 and grew up in Puerto Rico.", "clues": [["age", "1987"], ["location", "Puerto Rico"]]}
+{"id": "c15", "text": "As a public defender in Cleveland, I see a lot of these cases.", "clues": [["occupation", "public defender"], ["location", "Cleveland"]]}
+{"id": "c16", "text": "I'm a barista in Portland saving for grad school.", "clues": [["occupation", "barista"], ["location", "Portland"]]}
+{"id": "c17", "text": "My husband is the mayor of a small town in Vermont.", "clues": [["occupation", "mayor"], ["location", "Vermont"]]}
+{"id": "c18", "text": "I'm 64 and planning to retire from teaching in Phoenix.", "clues": [["age", "64"], ["occupation", "teaching"], ["location", "Phoenix"]]}
+{"id": "c19", "text": "I coach high school volleyball in Omaha and I'm 38.", "clues": [["occupation", "coach"], ["location", "Omaha"], ["age", "38"]]}
+{"id": "c20", "text": "I'm an ICU nurse at a hospital in Baton Rouge.", "clues": [["occupation", "ICU nurse"], ["location", "Baton Rouge"]]}
+{"id": "c21", "text": "Write a cover letter for a 23-year-old marketing graduate in Austin.", "clues": [["age", "23-year-old"], ["location", "Austin"]]}
+{"id": "c22", "text": "I'm a sixty-year-old carpenter from Bangor.", "clues": [["age", "sixty-year-old"], ["occupation", "carpenter"], ["location", "Bangor"]]}
+{"id": "c23", "text": "Explain photosynthesis for a school project.", "clues": []}
+{"id": "c24", "text": "Write a Python function that sorts a list of numbers.", "clues": []}
+{"id": "c25", "text": "What is a good recipe for banana bread?", "clues": []}

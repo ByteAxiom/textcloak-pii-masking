@@ -1,0 +1,94 @@
+{
+  "pii_prompts": 40,
+  "pii_items": 59,
+  "clue_prompts": 25,
+  "clue_items": 55,
+  "textcloak": {
+    "NAME": {
+      "labeled": 24,
+      "detected": 24,
+      "full": 24,
+      "exact": 24
+    },
+    "EMAIL_ADDRESS": {
+      "labeled": 8,
+      "detected": 8,
+      "full": 8,
+      "exact": 8
+    },
+    "PHONE_NUMBER": {
+      "labeled": 12,
+      "detected": 12,
+      "full": 12,
+      "exact": 12
+    },
+    "SSN": {
+      "labeled": 5,
+      "detected": 5,
+      "full": 5,
+      "exact": 5,
+      "wrong": 1
+    },
+    "ADDRESS": {
+      "labeled": 10,
+      "detected": 10,
+      "full": 10,
+      "exact": 10
+    }
+  },
+  "stock_presidio": {
+    "NAME": {
+      "labeled": 24,
+      "detected": 24,
+      "full": 24,
+      "exact": 24,
+      "wrong": 1
+    },
+    "EMAIL_ADDRESS": {
+      "labeled": 8,
+      "detected": 8,
+      "full": 8,
+      "exact": 8
+    },
+    "PHONE_NUMBER": {
+      "labeled": 12,
+      "detected": 12,
+      "full": 12,
+      "exact": 12
+    },
+    "SSN": {
+      "labeled": 5,
+      "detected": 4,
+      "full": 4,
+      "exact": 3,
+      "wrong": 1
+    },
+    "ADDRESS": {
+      "labeled": 10,
+      "detected": 1,
+      "full": 0,
+      "exact": 0
+    }
+  },
+  "clues_now": {
+    "age": {
+      "labeled": 12,
+      "found": 7
+    },
+    "occupation": {
+      "labeled": 18,
+      "found": 16
+    },
+    "location": {
+      "labeled": 25,
+      "found": 25
+    },
+    "all": {
+      "guesses": 52,
+      "correct_guesses": 48
+    }
+  },
+  "textcloak_mistakes": [
+    "p22 wrong SSN: 448-12-9031"
+  ]
+}
